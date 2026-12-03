@@ -262,10 +262,10 @@ footer a{font-size:10px;padding:10px 15px}
 /* Keep the approved v7 groom face over the broader upper body. */
 .hero-groom-face-overlay{-webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjcyIDk0MSI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJibGVuZCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0id2hpdGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMTI2NCIgY3k9IjExNiIgcng9IjY4IiByeT0iODciIGZpbGw9InVybCgjYmxlbmQpIi8+PC9zdmc+");mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjcyIDk0MSI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJibGVuZCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0id2hpdGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMTI2NCIgY3k9IjExNiIgcng9IjY4IiByeT0iODciIGZpbGw9InVybCgjYmxlbmQpIi8+PC9zdmc+")}
 
+.rsvp-section { overflow-x: clip; }
 .bus-road {
   display: block;
   position: relative;
-  overflow: hidden;
   margin-inline: auto;
 }
 .contact-stop { max-width: 48rem; margin: auto; }
@@ -291,12 +291,11 @@ footer a{font-size:10px;padding:10px 15px}
     .arrival-bus {
       animation: arrive linear both;
       animation-timeline: --arrival;
-      animation-range: entry 0% cover 48%;
+      animation-range: entry 60% cover 48%;
     }
-    .bus-road { --from: 120%; --to: 0%; }
     @keyframes arrive {
-      from { transform: translateX(var(--from)); }
-      to { transform: translateX(var(--to)); }
+      from { transform: translateX(calc(50vw + 50%)); }
+      to { transform: translateX(0); }
     }
   }
 }
