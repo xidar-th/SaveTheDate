@@ -333,3 +333,17 @@ footer a{font-size:10px;padding:10px 15px}
   .event-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .event-details > div { padding-bottom: 20px; }
 }
+
+.hero-blessing { max-width: 37ch; margin: 0 0 1rem; font: italic 1rem/1.45 Georgia, serif; color: #6a4655; }
+.hero h1 .family-line {
+  display: block;
+  margin-top: .4rem;
+  font: 400 .9rem/1.45 "DM Sans", Arial, sans-serif;
+  color: #6a4655;
+}
+.event-hours { display: block; font: 600 .95rem/1.4 "DM Sans", Arial, sans-serif; }
+.haldi-date:has(+ .event-hours) { margin-bottom: .35rem; }
+.haldi-invite > .event-hours { color: #77561e; margin-bottom: 1rem; }
+.parents-portrait { margin: 0 auto 1rem; width: min(100%, 22rem); }
+.parents-portrait img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.parents-portrait figcaption { margin-top: .6rem; font: italic 1rem/1.4 Georgia, serif; color: #74495e; }

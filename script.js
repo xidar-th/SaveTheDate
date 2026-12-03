@@ -1,12 +1,18 @@
 // Replace the values below with the final invitation details. Keep each value in quotes.
 const invitation = {
-  bride: "Nanda Shiju",
-  groom: "Goutham Cherukate",
-  engagementDate: "16 January 2027",
+  bride: "Nanda",
+  groom: "Goutham",
+  engagementDate: "2027-01-16",
+  engagementStart: "11:00",
+  engagementEnd: "11:30",
   engagementVenue: "Tiara by MPS, Mavoor Road, Calicut",
-  celebrationDate: "19 May 2027",
+  celebrationDate: "2027-05-19",
+  celebrationStart: "16:00",
+  celebrationEnd: "21:00",
   celebrationVenue: "Zaitoon Calicut, first floor, near Gokulam Galleria, Puthiyara",
-  weddingDate: "21 May 2027",
+  weddingDate: "2027-05-21",
+  weddingStart: "09:30",
+  weddingEnd: "10:00",
   weddingVenue:
     "Lavandis Convention Centre, Mokavoor Road, Eranhikkal, Kozhikode 673303",
   contactName: "Prabhu Cherukate",
@@ -212,10 +218,25 @@ const todayInCalicut = new Intl.DateTimeFormat("en-CA", {
 }).format(new Date());
 const countdown = document.querySelector(".occasion-countdown");
 for (const [key, name] of calendarEvents) {
-  const date = new Date(invitation[key + "Date"] + " 00:00:00 GMT");
+  const date = new Date(invitation[key + "Date"] + "T00:00:00Z");
   if (Number.isNaN(date.getTime())) continue;
-  const calendarDay = (value) => value.toISOString().slice(0, 10).replaceAll("-", "");
-  const start = calendarDay(date);
+  const day = date.getUTCDate();
+  const ordinal = new Intl.PluralRules("en", { type: "ordinal" }).select(day);
+  const suffix = { one: "st", two: "nd", few: "rd", other: "th" }[ordinal];
+  const datePart = (options) => date.toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+  const dateLabel = `${datePart({ weekday: "long" })}, ${day}${suffix} ${datePart({ month: "short", year: "numeric" })}`;
+  const startTime = invitation[key + "Start"];
+  const endTime = invitation[key + "End"];
+  const formatClock = (clock) => {
+    const [hours, minutes] = clock.split(":");
+    return `${Number(hours) % 12 || 12}:${minutes} ${Number(hours) < 12 ? "AM" : "PM"}`;
+  };
+  const endLabel = formatClock(endTime);
+  let startLabel = formatClock(startTime);
+  if (startLabel.slice(-2) === endLabel.slice(-2)) startLabel = startLabel.slice(0, -3);
+  document.querySelectorAll(`[data-field="${key}Date"]`).forEach(el => el.textContent = dateLabel);
+  document.querySelectorAll(`[data-field="${key}Time"]`).forEach(el => el.textContent = startLabel + "–" + endLabel);
+  const calendarStamp = (clock) => invitation[key + "Date"].replaceAll("-", "") + "T" + clock.replace(":", "") + "00";
   const days = (date.getTime() - Date.parse(todayInCalicut + "T00:00:00Z")) / 86400000;
   if (countdown.hidden && days >= 0) {
     countdown.textContent = days === 0
@@ -223,11 +244,11 @@ for (const [key, name] of calendarEvents) {
       : days + (days === 1 ? " day" : " days") + " until the " + name.toLowerCase();
     countdown.hidden = false;
   }
-  date.setUTCDate(date.getUTCDate() + 1);
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: "Goutham & Nanda — " + name,
-    dates: start + "/" + calendarDay(date),
+    dates: calendarStamp(startTime) + "/" + calendarStamp(endTime),
+    ctz: "Asia/Kolkata",
     location: invitation[key + "Venue"],
   });
   const link = document.querySelector(`[data-calendar="${key}"]`);
