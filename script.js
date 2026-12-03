@@ -3,9 +3,9 @@ const invitation = {
   bride: "Nanda Shiju",
   groom: "Goutham Cherukate",
   engagementDate: "16 January 2027",
-  engagementVenue: "Oshin Calicut, Bank Road, Kozhikode 673001",
+  engagementVenue: "Tiara by MPS, Mavoor Road, Calicut",
   celebrationDate: "19 May 2027",
-  celebrationVenue: "Staydium Bungalow Resort, Bilathikkulam, Kozhikode",
+  celebrationVenue: "Zaitoon Calicut, first floor, near Gokulam Galleria, Puthiyara",
   weddingDate: "21 May 2027",
   weddingVenue:
     "Lavandis Convention Centre, Mokavoor Road, Eranhikkal, Kozhikode 673303",
@@ -18,9 +18,17 @@ const invitation = {
 // Add the shared Google Drive folder link when guest sharing is ready.
 const guestMemoriesUrl = "";
 
+// Paste the published Google Forms responder link here.
+const songRequestUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd_dWXJgXvsbQbEur_dNOvynY-PYcNkootF678CrSg4BFa4FA/viewform?usp=header";
+if (songRequestUrl.startsWith("https://")) {
+  const songRequest = document.getElementById("song-request");
+  songRequest.querySelector("a").href = songRequestUrl;
+  songRequest.hidden = false;
+}
+
 const venueMapQueries = {
   engagement: invitation.engagementVenue,
-  celebration: invitation.celebrationVenue,
+  celebration: invitation.celebrationVenue.replace(", first floor", ""),
   wedding: invitation.weddingVenue,
 };
 document.querySelectorAll("[data-map]").forEach((link) => {
@@ -55,6 +63,9 @@ memoryButton.addEventListener("click", () => {
 for (const [field, value] of Object.entries(invitation)) {
   document.querySelectorAll(`[data-field="${field}"]`).forEach((element) => {
     element.textContent = value;
+    if (element.matches("a.contact-phone")) {
+      element.href = `tel:${value.replace(/[^+0-9]/g, "")}`;
+    }
   });
 }
 
@@ -189,4 +200,36 @@ if (!reducedMotion) {
     );
     revealTargets.forEach((target) => observer.observe(target));
   }
+}
+
+const calendarEvents = [
+  ["engagement", "Engagement"],
+  ["celebration", "Haldi & Sangeet"],
+  ["wedding", "Wedding"],
+];
+const todayInCalicut = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+}).format(new Date());
+const countdown = document.querySelector(".occasion-countdown");
+for (const [key, name] of calendarEvents) {
+  const date = new Date(invitation[key + "Date"] + " 00:00:00 GMT");
+  if (Number.isNaN(date.getTime())) continue;
+  const calendarDay = (value) => value.toISOString().slice(0, 10).replaceAll("-", "");
+  const start = calendarDay(date);
+  const days = (date.getTime() - Date.parse(todayInCalicut + "T00:00:00Z")) / 86400000;
+  if (countdown.hidden && days >= 0) {
+    countdown.textContent = days === 0
+      ? name + " is today!"
+      : days + (days === 1 ? " day" : " days") + " until the " + name.toLowerCase();
+    countdown.hidden = false;
+  }
+  date.setUTCDate(date.getUTCDate() + 1);
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: "Goutham & Nanda — " + name,
+    dates: start + "/" + calendarDay(date),
+    location: invitation[key + "Venue"],
+  });
+  const link = document.querySelector(`[data-calendar="${key}"]`);
+  link.href = "https://calendar.google.com/calendar/render?" + params;
 }
