@@ -157,13 +157,13 @@ footer{background:#e8ddca;min-height:110px;display:flex;align-items:center;justi
 .event-link,.occasion-path a,footer a{border:1px solid #cba4ac;border-radius:999px;background:#fffaf8;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .2s}
 .event-link{margin-top:38px}.event-link:hover,.occasion-path a:hover,footer a:hover{background:#f1e1e6;transform:translateY(-2px)}
 .occasion-path a span{margin-right:0}.occasion-path>span{color:#ad7e8b}
-.invitation-section{background:radial-gradient(circle at 15% 25%,#674159 0%,#512e48 45%,#39243a 100%)}
+.invitation-section{background:radial-gradient(circle at 15% 25%,#fdebdf 0%,#f6d0b9 45%,#edbea6 100%)}
 .invitation-section:before,.invitation-section:after{color:#dbadba}
-.invitation-card{background:radial-gradient(circle at center,#6a465e 0%,#4e2d48 74%);border-color:#d8a8b4;outline-color:#d8a8b4;color:#fff9f7}
-.invitation-section>.invitation-card{box-shadow:0 25px 65px #27182866}
-.corner,.lamp{color:#edc6ce}.lamp{display:block;width:49px;height:49px;margin:8px auto 18px}
-.invitation-card .eyebrow,.invitation-details span{color:#efc6cd}.invitation-card h2 em{color:#f2c9d1}
-.invitation-card>p:not(.eyebrow){color:#f5e8ec}
+.invitation-card{background:radial-gradient(circle at center,#fff5eb 0%,#fadac6 74%);border-color:#b57960;outline-color:#b57960;color:#4c2c25}
+.invitation-section>.invitation-card{box-shadow:0 25px 65px #813f292b}
+.corner,.lamp{color:#96582e}.lamp{display:block;width:49px;height:49px;margin:8px auto 18px;overflow:visible;color:#a65319;filter:drop-shadow(0 0 4px #f6b43b) drop-shadow(0 0 12px #ef992a99);animation:peach-diya-glow 2.8s ease-in-out infinite}
+.invitation-card .eyebrow,.invitation-details span{color:#774630}.invitation-card h2 em{color:#843e32}
+.invitation-card>p:not(.eyebrow){color:#60392f}
 .button,.button-light,.button-dark{border-radius:999px}.button-light{background:#fff8f6;color:#512e48}.button-light:hover{background:#f2dce3}
 .portrait-section{background:#fbf6f4}.portrait-heading>p{color:#6d5c68}
 .portrait-photo{background:transparent;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #6b40501a}
@@ -197,7 +197,8 @@ footer a{font-size:10px;padding:10px 15px}
 .hero-events>div:nth-child(3){grid-column:1/-1;max-width:360px}
 .hero-events .map-link{font-size:10px;padding:6px 11px;margin-top:2px}
 .event-details .map-link,.invitation-details .map-link{align-self:center}
-.invitation-details .map-link{background:#fff7f4;color:#512e48}
+.invitation-details .map-link,.invitation-card .button-light{background:#fff7ee;color:#673729;border-color:#b57960}
+.invitation-details .map-link:hover,.invitation-card .button-light:hover{background:#f7ddc9}
 .invitation-details .map-link span{color:inherit;font-size:13px;letter-spacing:0}
 .haldi-section{position:relative;overflow:hidden;background:#fff5d8;color:#594321;padding-top:90px}
 .haldi-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 0 30%,#f4c95544,transparent 45%),radial-gradient(ellipse at 100% 80%,#e7ad4540,transparent 50%);pointer-events:none}
@@ -347,3 +348,8 @@ footer a{font-size:10px;padding:10px 15px}
 .parents-portrait { margin: 0 auto 1rem; width: min(100%, 22rem); }
 .parents-portrait img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .parents-portrait figcaption { margin-top: .6rem; font: italic 1rem/1.4 Georgia, serif; color: #74495e; }
+
+@keyframes peach-diya-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px #f6b43b) drop-shadow(0 0 12px #ef992a99); }
+  50% { filter: drop-shadow(0 0 7px #ffca55) drop-shadow(0 0 20px #e58a20cc); }
+}

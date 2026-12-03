@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3f1">
+  <meta name="description" content="Prabhu and Preetha invite you to celebrate the wedding of Goutham and Nanda.">
+  <title>Goutham &amp; Nanda | Wedding Invitation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/auspicious-ambience.wav" as="audio" type="audio/wav">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="blossom-sprig" viewBox="0 0 100 64"><g fill="none" stroke="#d8b886" stroke-width="1.6" stroke-linecap="round"><path d="M6 58Q26 26 90 12M24 38Q22 24 17 19M48 25Q54 32 65 35"/><path d="M29 36Q29 19 42 14Q42 28 29 36ZM60 21Q71 23 81 18Q70 15 60 21Z" fill="#c2bb94"/></g><g transform="translate(17 17)" fill="#e5a9b7"><ellipse cy="-4" rx="3" ry="5"/><ellipse cy="-4" rx="3" ry="5" transform="rotate(72)"/><ellipse cy="-4" rx="3" ry="5" transform="rotate(144)"/><ellipse cy="-4" rx="3" ry="5" transform="rotate(216)"/><ellipse cy="-4" rx="3" ry="5" transform="rotate(288)"/><circle r="2.5" fill="#f5d5a0"/></g><g fill="#dfafba"><circle cx="67" cy="36" r="4"/><circle cx="91" cy="12" r="3"/></g></symbol><symbol id="icon-diya" viewBox="0 0 64 64"><path d="M31 5c5 7 7 12 5 17-1 4-5 6-8 5-7-3-3-14 3-22Z" fill="currentColor"/><path d="M8 31c7 7 15 11 24 11s17-4 24-11c-1 16-10 24-24 24S9 47 8 31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M13 31h38M22 58h20M27 54v4m10-4v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="icon-calendar" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="21" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h24M10 4v6m12-6v6M10 19h4m4 0h4m-12 5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="icon-pin" viewBox="0 0 32 32"><path d="M16 29s10-10 10-17a10 10 0 1 0-20 0c0 7 10 17 10 17Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
+  <a class="skip-link" href="#main">Skip to invitation</a>
+  <header class="site-header">
+    <div class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#icon-diya"></use></svg><span>GOUTHAM &amp; NANDA</span></div>
+    <img class="header-ganesh" src="assets/ganesh.png" alt="Lord Ganesha">
+    <nav aria-label="Main navigation"><a href="#wedding">Wedding</a><a href="#guest-memories">Memories</a><a href="#contact">Contact</a></nav>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Play music" aria-pressed="false"><span aria-hidden="true">♫</span><span class="sound-label">Play music</span></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-background" src="assets/reception-v8.webp" alt="Goutham and Nanda together at an elegant evening reception venue" fetchpriority="high">
+      <img class="hero-face-overlay" src="assets/reception-v5-face.webp" alt="" aria-hidden="true" fetchpriority="high">
+      <img class="hero-face-overlay hero-groom-face-overlay" src="assets/reception-v7.webp" alt="" aria-hidden="true" fetchpriority="high">
+      <div class="hero-text">
+        <p class="eyebrow">FROM THE PARENTS, WITH LOVE</p>
+        <p class="hero-blessing">With the divine blessings and loving memories of Goutham’s grandparents</p>
+        <p class="hero-pretitle">Prabhu &amp; Preetha invite you to celebrate the Wedding of</p>
+        <h1 id="hero-title" aria-labelledby="groom-name couple-and bride-name">
+          <span id="groom-name" data-field="groom">Goutham</span>
+          <small class="family-line">Grandson of Late C. Ramakrishnan &amp; Santhi<br>and Late V. P. Chandran &amp; Late P. Jayasree</small>
+          <span id="couple-and" class="ampersand">&amp;</span>
+          <span id="bride-name" data-field="bride">Nanda</span>
+          <small class="family-line">Daughter of Shiju Bhaskar and Bineetha</small>
+        </h1>
+        <p class="hero-subtitle">Your presence and blessings would mean so much to our family.</p>
+        <div class="hero-rule" aria-hidden="true"><span>❀</span></div>
+        <div class="hero-events"><div><span>THE WEDDING</span><strong data-field="weddingDate">Friday, 21st May 2027</strong><small class="event-hours" data-field="weddingTime">9:30–10:00 AM</small><small data-field="weddingVenue">Lavandis Convention Centre, Mokavoor Road, Eranhikkal, Kozhikode 673303</small><a class="map-link" data-map="wedding" href="https://www.google.com/maps/search/?api=1&amp;query=Lavandis%20Convention%20Centre%20Mokavoor%20Road%20Eranhikkal%20Kozhikode" target="_blank" rel="noopener noreferrer" aria-label="Open Lavandis Convention Centre Mokavoor Road Eranhikkal Kozhikode in Google Maps">View on Maps <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+      <div class="hero-bottom" aria-hidden="true"><span>SCROLL TO DISCOVER</span><span class="scroll-line"></span><span>AN AUSPICIOUS BEGINNING</span></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
+    <section class="intro section-pad" id="our-day" aria-labelledby="intro-title">
+      <p class="eyebrow">A CELEBRATION OF TWO HEARTS</p>
+      <h2 id="intro-title">Together, let us celebrate<br><em>their forever.</em></h2>
+      <p class="intro-copy">It would bring us great joy to have you with our family as Goutham and Nanda begin this new chapter, surrounded by blessings, laughter, and the warmth of tradition.</p>
+      <p class="occasion-countdown" hidden></p>
+    </section>
+
+    <section class="invitation-section section-pad" id="wedding" aria-labelledby="invitation-title">
+      <div class="invitation-card">
+        <svg class="wedding-sprig" aria-hidden="true"><use href="#blossom-sprig"/></svg>
+        <svg class="wedding-sprig opposite" aria-hidden="true"><use href="#blossom-sprig"/></svg><p class="eyebrow">THE WEDDING</p><svg class="lamp" aria-hidden="true"><use href="#icon-diya"></use></svg><h2 id="invitation-title">Please join us<br>for the <em>wedding.</em></h2><p>We would be delighted to share this day with you and receive your blessings for the couple.</p><div class="invitation-details"><div><span>WEDDING DATE</span><strong data-field="weddingDate">Friday, 21st May 2027</strong><small class="event-hours" data-field="weddingTime">9:30–10:00 AM</small></div><div><span>WEDDING VENUE</span><strong data-field="weddingVenue">Lavandis Convention Centre, Mokavoor Road, Eranhikkal, Kozhikode 673303</strong></div><nav class="event-actions" aria-label="Wedding actions"><a class="map-link" data-calendar="wedding" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Goutham+%26+Nanda+%E2%80%94+Wedding&amp;dates=20270521T093000%2F20270521T100000&amp;ctz=Asia%2FKolkata&amp;location=Lavandis+Convention+Centre%2C+Mokavoor+Road%2C+Eranhikkal%2C+Kozhikode+673303" target="_blank" rel="noopener noreferrer" aria-label="Save Wedding to Google Calendar"><svg aria-hidden="true"><use href="#icon-calendar"/></svg>Save to Google Calendar</a><a class="map-link" data-map="wedding" href="https://www.google.com/maps/search/?api=1&amp;query=Lavandis%20Convention%20Centre%20Mokavoor%20Road%20Eranhikkal%20Kozhikode" target="_blank" rel="noopener noreferrer" aria-label="Open Lavandis Convention Centre Mokavoor Road Eranhikkal Kozhikode in Google Maps">View on Maps <span aria-hidden="true">↗</span></a></nav></div><a class="button button-light" href="#contact">Contact details <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="portrait-section section-pad" id="moments" aria-labelledby="moments-title">
+      <div class="portrait-heading"><div><p class="eyebrow">MEET THE COUPLE</p><h2 id="moments-title">Two stories.<br><em>One beautiful journey.</em></h2></div><p>Meet Nanda and Goutham as they begin a beautiful journey together.</p></div>
+      <div class="portrait-grid">
+        <figure class="portrait-card portrait-bride"><div class="portrait-photo"><img src="assets/bride-v4.webp" alt="Nanda in a light embroidered Anarkali suit" loading="lazy"></div><figcaption><span>01</span> THE BRIDE</figcaption></figure>
+        <div class="portrait-middle" aria-hidden="true"><span class="middle-script">made for<br>each other</span></div>
+        <figure class="portrait-card portrait-groom"><div class="portrait-photo"><img src="assets/groom-v3.webp" alt="Goutham in a light embroidered kurta" loading="lazy"></div><figcaption><span>02</span> THE GROOM</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="memories-section section-pad" id="guest-memories" aria-labelledby="memories-title">
+      <div class="memories-copy"><p class="eyebrow">THROUGH YOUR EYES</p><h2 id="memories-title">Our day.<br><em>Your beautiful perspective.</em></h2><p>The candid smiles. The dance-floor videos. The little moments we might miss. After the wedding, share your photos and videos here so we can cherish them together.</p><span class="memory-signoff">With love, Goutham &amp; Nanda</span></div>
+      <div class="camera-invitation"><div class="camera-sparkle" aria-hidden="true">✧</div><button class="memory-camera" id="share-memories-button" type="button" aria-disabled="true" aria-describedby="memory-status"><span class="camera-top" aria-hidden="true"></span><span class="camera-flash" aria-hidden="true"></span><span class="camera-lens" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 47S13 36 13 24a11 11 0 0 1 19-7 11 11 0 0 1 19 7c0 12-19 23-19 23Z" fill="currentColor"/></svg></span><span class="camera-label">Share your memories <span aria-hidden="true">↗</span></span></button><p id="memory-status" role="status">Photo &amp; video sharing opens after the wedding.</p><noscript><p>The shared album link will be added here after the wedding.</p></noscript></div>
+    </section>
+
+    <section class="rsvp-section section-pad" id="contact" aria-labelledby="contact-title"><p class="eyebrow">HERE TO HELP</p><h2 id="contact-title">Contact <em>details.</em></h2><p>Coming to Calicut? Give Prabhu or Preetha a call if you need a hand finding your way.</p>
+      <details class="contact-stop" open>
+        <summary><span class="bus-road"><svg class="arrival-bus" aria-hidden="true" viewBox="350 640 2360 780">
+          <defs><clipPath id="bus-silhouette">
+            <path d="M389 1177Q390 1168 396 1166L398 955Q407 953 411 940L478 733Q489 695 522 694C680 679 2300 682 2576 706Q2610 707 2619 748L2661 947Q2673 1000 2663 1218L2093 1222Q2072 1223 2055 1201L1765 1200Q1744 1229 1731 1229L791 1235L766 1199H511Q491 1231 479 1232H435Q387 1232 389 1177Z"/>
+            <circle cx="637" cy="1258" r="125"/><circle cx="1906" cy="1258" r="125"/>
+          </clipPath></defs>
+          <image href="assets/calicut-bus.png" width="3000" height="2000" clip-path="url(#bus-silhouette)"/>
+        </svg></span><span class="stop-sign">Family contacts</span></summary>
+        <div class="rsvp-contact"><figure class="parents-portrait"><img src="assets/prabhu-preetha.jpg" width="1448" height="1086" loading="lazy" alt="Illustrated portrait of Preetha and Prabhu"><figcaption>Preetha &amp; Prabhu · Goutham’s parents</figcaption></figure><strong data-field="contactName">Prabhu Cherukate</strong><a class="contact-phone" data-field="contactPhone" href="tel:+919480707074">+91 9480707074</a><strong data-field="secondContactName">Preetha Prabhu</strong><a class="contact-phone" data-field="secondContactPhone" href="tel:+919495033262">+91 9495033262</a></div>
+      </details></section>
+  </main>
+
+  <footer><svg class="footer-diya" aria-hidden="true"><use href="#icon-diya"></use></svg><p>Made with love, for the people we love.</p><a href="#home">BACK TO TOP ↑</a></footer>
+  <audio id="ambience" src="assets/auspicious-ambience.wav" autoplay loop preload="auto"></audio>
+</body>
+</html>
