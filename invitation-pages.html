@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /index.html
+---
+{%- capture invitation -%}{% include_relative index.html %}{%- endcapture -%}
+{%- assign release = site.time | date: "%s" -%}
+{%- for file in site.static_files -%}
+  {%- assign path = file.path | remove_first: "/" -%}
+  {%- capture original -%}="{{ path }}"{%- endcapture -%}
+  {%- capture versioned -%}="{{ path }}?v={{ release }}"{%- endcapture -%}
+  {%- assign invitation = invitation | replace: original, versioned -%}
+{%- endfor -%}
+{{ invitation }}

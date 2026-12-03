@@ -1,0 +1,3 @@
+# The Pages template reads the local preview and publishes it at /index.html.
+exclude:
+  - index.html
